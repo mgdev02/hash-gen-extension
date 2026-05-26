@@ -1,0 +1,155 @@
+{
+  "name": "hash-gen",
+  "displayName": "Hash Gen",
+  "description": "Genera y copia hashes e identificadores aleatorios desde el panel del Explorador.",
+  "version": "0.3.0",
+  "publisher": "mgdev02",
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/mgdev02/hash-gen-extension.git"
+  },
+  "bugs": {
+    "url": "https://github.com/mgdev02/hash-gen-extension/issues"
+  },
+  "homepage": "https://github.com/mgdev02/hash-gen-extension#readme",
+  "keywords": [
+    "hash",
+    "uuid",
+    "sha256",
+    "generator",
+    "clipboard",
+    "cursor",
+    "vscode"
+  ],
+  "engines": {
+    "vscode": "^1.85.0"
+  },
+  "categories": [
+    "Other"
+  ],
+  "activationEvents": [
+    "onView:hashGen.panel",
+    "onCommand:hashGen.pick"
+  ],
+  "main": "./dist/extension.js",
+  "contributes": {
+    "views": {
+      "explorer": [
+        {
+          "type": "webview",
+          "id": "hashGen.panel",
+          "name": "Hash Gen",
+          "icon": "$(key)",
+          "contextualTitle": "Hash Gen",
+          "visibility": "visible",
+          "initialSize": 220
+        }
+      ]
+    },
+    "commands": [
+      {
+        "command": "hashGen.pick",
+        "title": "Hash Gen: Elegir modo y copiar",
+        "icon": "$(sparkle)"
+      },
+      {
+        "command": "hashGen.generate",
+        "title": "Hash Gen: Generar",
+        "icon": "$(refresh)"
+      },
+      {
+        "command": "hashGen.copy",
+        "title": "Hash Gen: Copiar",
+        "icon": "$(copy)"
+      },
+      {
+        "command": "hashGen.uuidV4",
+        "title": "Hash Gen: UUID v4"
+      },
+      {
+        "command": "hashGen.uuidV7",
+        "title": "Hash Gen: UUID v7"
+      },
+      {
+        "command": "hashGen.md5",
+        "title": "Hash Gen: MD5"
+      },
+      {
+        "command": "hashGen.sha1",
+        "title": "Hash Gen: SHA-1"
+      },
+      {
+        "command": "hashGen.sha256",
+        "title": "Hash Gen: SHA-256"
+      },
+      {
+        "command": "hashGen.sha512",
+        "title": "Hash Gen: SHA-512"
+      },
+      {
+        "command": "hashGen.hex16",
+        "title": "Hash Gen: Hex aleatorio (16 bytes)"
+      },
+      {
+        "command": "hashGen.hex32",
+        "title": "Hash Gen: Hex aleatorio (32 bytes)"
+      },
+      {
+        "command": "hashGen.base64",
+        "title": "Hash Gen: Base64 URL-safe (32 bytes)"
+      },
+      {
+        "command": "hashGen.nanoid",
+        "title": "Hash Gen: Nano ID (21 caracteres)"
+      },
+      {
+        "command": "hashGen.apiKey",
+        "title": "Hash Gen: API key (32 caracteres alfanuméricos)"
+      }
+    ],
+    "menus": {
+      "view/title": [
+        {
+          "command": "hashGen.generate",
+          "when": "view == hashGen.panel",
+          "group": "navigation@1"
+        },
+        {
+          "command": "hashGen.copy",
+          "when": "view == hashGen.panel",
+          "group": "navigation@2"
+        }
+      ],
+      "commandPalette": [
+        { "command": "hashGen.pick" },
+        { "command": "hashGen.generate" },
+        { "command": "hashGen.copy" },
+        { "command": "hashGen.uuidV4" },
+        { "command": "hashGen.uuidV7" },
+        { "command": "hashGen.md5" },
+        { "command": "hashGen.sha1" },
+        { "command": "hashGen.sha256" },
+        { "command": "hashGen.sha512" },
+        { "command": "hashGen.hex16" },
+        { "command": "hashGen.hex32" },
+        { "command": "hashGen.base64" },
+        { "command": "hashGen.nanoid" },
+        { "command": "hashGen.apiKey" }
+      ]
+    }
+  },
+  "scripts": {
+    "vscode:prepublish": "npm run compile",
+    "compile": "tsc -p ./",
+    "watch": "tsc -watch -p ./",
+    "package": "vsce package --allow-missing-repository",
+    "lint": "tsc -p ./ --noEmit"
+  },
+  "devDependencies": {
+    "@types/node": "^22.10.0",
+    "@types/vscode": "^1.85.0",
+    "@vscode/vsce": "^3.2.1",
+    "typescript": "^5.7.0"
+  }
+}

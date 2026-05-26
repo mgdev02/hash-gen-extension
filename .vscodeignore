@@ -1,0 +1,9 @@
+.vscode/**
+.vscode-test/**
+src/**
+.git/**
+.github/**
+tsconfig.json
+**/*.map
+**/*.ts
+!dist/**
